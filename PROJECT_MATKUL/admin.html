@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin | Temukan Kembali</title>
+    <link rel="stylesheet" href="tampilan.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="admin-page">
+    <header class="navbar">
+        <div class="container nav-content">
+            <a class="logo" href="index.html">TEMUKAN KEMBALI</a>
+            <div class="nav-actions">
+                <a class="btn btn-outline" href="index.html">Kembali ke Website</a>
+                <button class="btn btn-primary" type="button" onclick="logoutAdmin()">Keluar</button>
+            </div>
+        </div>
+    </header>
+    <main class="admin-dashboard">
+        <div class="container">
+            <div class="admin-heading">
+                <div><span class="admin-eyebrow">AREA PENGELOLAAN</span><h1>Dashboard Admin</h1><p>Kelola laporan barang hilang dan temuan di lingkungan kampus.</p></div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card"><h3 id="totalLaporan">0</h3><p>Total Laporan</p></div>
+                <div class="stat-card"><h3 id="totalHilang">0</h3><p>Barang Hilang</p></div>
+                <div class="stat-card"><h3 id="totalTemuan">0</h3><p>Barang Temuan</p></div>
+                <div class="stat-card"><h3 id="totalMenunggu">0</h3><p>Menunggu Verifikasi</p></div>
+            </div>
+            <section class="admin-table-card">
+                <div class="admin-table-heading"><div><h2>Daftar Laporan</h2><p>Periksa laporan, verifikasi, dan perbarui statusnya. <span id="infoEngineDb"></span></p></div><div class="nav-actions"><button class="btn btn-outline" onclick="eksporDatabaseAdmin()" type="button">Ekspor JSON</button><button class="btn btn-outline" onclick="muatDashboard()" type="button">Muat Ulang</button></div></div>
+                <div class="table-wrapper"><table><thead><tr><th>Kode</th><th>Nama Barang</th><th>Jenis</th><th>Lokasi</th><th>Pelapor</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tabelAdmin"></tbody></table></div>
+                <p id="adminKosong" class="admin-empty" hidden>Belum ada laporan yang masuk.</p>
+            </section>
+        </div>
+    </main>
+    <div class="modal" id="modalVerifikasi"><div class="modal-content"><button class="close-btn" onclick="tutupVerifikasi()">×</button><div id="detailVerifikasi"></div></div></div>
+    <script src="database/db.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

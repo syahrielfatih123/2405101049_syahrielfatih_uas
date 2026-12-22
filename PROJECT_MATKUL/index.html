@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost & Found Campus</title>
+    <link rel="stylesheet" href="tampilan.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="logo">TEMUKAN KEMBALI</div>
+
+            <nav class="nav-links">
+                <a href="#beranda">Beranda</a>
+                <a href="#daftar">Daftar Barang</a>
+                <a href="#cara-kerja">Cara Kerja</a>
+                <a href="#tentang">Tentang Kami</a>
+            </nav>
+            
+            <div class="nav-actions">
+    <button class="btn btn-outline" onclick="bukaLogin()">
+        Login Admin
+    </button>
+
+    <button class="btn btn-primary" onclick="bukaPilihanLaporan()">
+         Laporkan Barang
+    </button>
+</div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- BERANDA -->
+        <section id="beranda" class="hero">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <span class="hero-label">
+                        Platform Barang Hilang & Temuan
+                    </span>
+
+                    <h1>
+                        Barang Hilang?<br>
+                        <span>Temukan Kembali di Sini.</span>
+                    </h1>
+
+                    <p>
+                        Platform informasi barang hilang dan ditemukan
+                        di lingkungan kampus. Mari saling membantu
+                        mengembalikan barang kepada pemiliknya.
+                    </p>
+
+                    <div class="search-box">
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Cari nama barang atau lokasi..."
+                        >
+                        <button class="btn btn-primary" onclick="cariBarang()">
+                            Cari Barang
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero-illustration">
+                    <img src="logo-unipma.webp" alt="Logo Universitas PGRI Madiun (UNIPMA)" class="hero-photo hero-logo">
+                </div>
+            </div>
+        </section>
+
+       
+<!-- POP-UP PILIHAN JENIS LAPORAN -->
+<section class="modal-form" id="pilihanLaporan" hidden onclick="if(event.target === this) tutupPilihanLaporan()">
+    <div class="modal-form-content pilihan-laporan-content">
+        <button type="button" class="close-btn" aria-label="Tutup pilihan laporan" onclick="tutupPilihanLaporan()">×</button>
+        <div class="container">
+            <h2>Laporkan Barang</h2>
+            <p>Pilih jenis laporan yang ingin kamu buat.</p>
+            <div class="pilihan-laporan-grid">
+                <button type="button" class="pilihan-laporan-card" onclick="tutupPilihanLaporan(); bukaForm('formHilang')">
+                    <strong>Barang Hilang</strong>
+                    <span>Laporkan barang milikmu yang hilang di lingkungan kampus.</span>
+                </button>
+                <button type="button" class="pilihan-laporan-card" onclick="tutupPilihanLaporan(); bukaForm('formTemuan')">
+                    <strong>Barang Temuan</strong>
+                    <span>Laporkan barang yang kamu temukan agar kembali kepada pemiliknya.</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FORMULIR BARANG HILANG -->
+<section class="modal-form" id="formHilang" hidden onclick="if(event.target === this) tutupForm()">
+    <div class="modal-form-content">
+        <button type="button" class="close-btn" aria-label="Tutup formulir" onclick="tutupForm()">×</button>
+        <div class="container">
+        <h2>Formulir Barang Hilang</h2>
+        <p>Isi informasi barang yang hilang dengan benar.</p>
+
+        <form id="formLaporanHilang">
+
+            <div class="form-group">
+                <label>Nama Barang</label>
+                <input type="text" name="nama" required>
+            </div>
+
+            <div class="form-group">
+                <label>Kategori Barang</label>
+                <select name="kategori" required>
+                    <option value="">Pilih kategori</option>
+                    <option>Elektronik</option>
+                    <option>Alat Tulis</option>
+                    <option>Aksesoris</option>
+                    <option>Dompet dan Tas</option>
+                    <option>Lainnya</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Tanggal Kehilangan</label>
+                <input type="date" name="tanggal" required>
+            </div>
+
+            <div class="form-group">
+                <label>Lokasi Terakhir Terlihat</label>
+                <input type="text" name="lokasi" required>
+            </div>
+
+            <div class="form-group">
+                <label>Deskripsi Barang</label>
+                <textarea name="deskripsi" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Ciri-Ciri Khusus (Rahasia)</label>
+                <textarea name="ciriKhusus"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Foto Barang (Opsional)</label>
+                <input type="file" name="foto" accept="image/*">
+            </div>
+
+            <div class="form-group">
+                <label>Nama Pelapor</label>
+                <input type="text" name="pelapor" required>
+            </div>
+
+            <div class="form-group">
+                <label>Kontak Pelapor</label>
+                <input type="text" name="kontak" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Kirim Laporan Kehilangan
+            </button>
+
+            <button type="button" class="btn btn-outline"
+                onclick="tutupForm()">
+                Batal
+            </button>
+
+        </form>
+        </div>
+    </div>
+</section>
+
+
+<!-- FORMULIR BARANG TEMUAN -->
+<section class="modal-form" id="formTemuan" hidden onclick="if(event.target === this) tutupForm()">
+    <div class="modal-form-content">
+        <button type="button" class="close-btn" aria-label="Tutup formulir" onclick="tutupForm()">×</button>
+        <div class="container">
+        <h2>Formulir Barang Temuan</h2>
+        <p>Isi informasi barang yang kamu temukan di kampus.</p>
+
+        <form id="formLaporanTemuan">
+
+            <div class="form-group">
+                <label>Nama Barang</label>
+                <input type="text" name="nama" required>
+            </div>
+
+            <div class="form-group">
+                <label>Kategori Barang</label>
+                <select name="kategori" required>
+                    <option value="">Pilih kategori</option>
+                    <option>Elektronik</option>
+                    <option>Alat Tulis</option>
+                    <option>Aksesoris</option>
+                    <option>Dompet dan Tas</option>
+                    <option>Lainnya</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Tanggal Ditemukan</label>
+                <input type="date" name="tanggal" required>
+            </div>
+
+            <div class="form-group">
+                <label>Lokasi Ditemukan</label>
+                <input type="text" name="lokasi" required>
+            </div>
+
+            <div class="form-group">
+                <label>Deskripsi Barang</label>
+                <textarea name="deskripsi" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Ciri-Ciri Khusus (Rahasia)</label>
+                <textarea name="ciriKhusus"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Lokasi Penyimpanan Barang</label>
+                <input type="text" name="penyimpanan"
+                    placeholder="Contoh: Ruang Administrasi">
+            </div>
+
+            <div class="form-group">
+                <label>Foto Barang (Opsional)</label>
+                <input type="file" name="foto" accept="image/*">
+            </div>
+
+            <div class="form-group">
+                <label>Nama Pelapor</label>
+                <input type="text" name="pelapor" required>
+            </div>
+
+            <div class="form-group">
+                <label>Kontak Pelapor</label>
+                <input type="text" name="kontak" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Kirim Laporan Penemuan
+            </button>
+
+            <button type="button" class="btn btn-outline"
+                onclick="tutupForm()">
+                Batal
+            </button>
+
+        </form>
+        </div>
+    </div>
+</section>
+
+
+        <!-- DAFTAR BARANG -->
+        <section id="daftar" class="items-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Laporan Barang Terbaru</h2>
+                        <p>
+                            Temukan informasi barang hilang
+                            dan barang temuan di kampus.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="filter-buttons">
+                    <button class="filter-btn active"
+                        onclick="filterBarang('Semua', this)">
+                        Semua
+                    </button>
+
+                    <button class="filter-btn"
+                        onclick="filterBarang('Hilang', this)">
+                        Barang Hilang
+                    </button>
+
+                    <button class="filter-btn"
+                        onclick="filterBarang('Temuan', this)">
+                        Barang Temuan
+                    </button>
+                </div>
+
+                <div class="items-grid" id="daftarBarang">
+                    <!-- Kartu barang dari JavaScript -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CARA KERJA -->
+        <section id="cara-kerja" class="steps-section">
+            <div class="container">
+                <h2>Cara Kerja</h2>
+                <p class="section-subtitle">
+                    Tiga langkah mudah untuk membantu
+                    barang kembali kepada pemiliknya.
+                </p>
+
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Buat Laporan</h3>
+                        <p>
+                            Laporkan barang hilang atau temuan
+                            melalui formulir yang tersedia.
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Cari Informasi</h3>
+                        <p>
+                            Cari laporan berdasarkan nama,
+                            kategori, atau lokasi barang.
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Verifikasi Barang</h3>
+                        <p>
+                            Pastikan kepemilikan barang melalui
+                            ciri khusus sebelum diserahkan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TENTANG -->
+        <section id="tentang" class="about-section">
+            <div class="container">
+                <h2>Tentang Lost & Found Campus</h2>
+                <p>
+                    Lost & Found Campus merupakan platform berbasis
+                    website yang membantu mahasiswa melaporkan,
+                    mencari, dan menemukan kembali barang yang
+                    hilang di lingkungan kampus.
+                </p>
+            </div>
+        </section>
+</main>
+
+    <!-- FORMULIR LAPORAN LAMA DIHAPUS: menggunakan dua form terpisah di atas -->
+    <!-- POP-UP LOGIN ADMIN -->
+    <section class="modal-form" id="modalLogin" hidden onclick="if(event.target === this) tutupLogin()">
+        <div class="modal-form-content login-content">
+            <button type="button" class="close-btn" aria-label="Tutup login" onclick="tutupLogin()">×</button>
+            <div class="container">
+                <h2>Login Admin</h2>
+                <p>Masuk untuk mengelola laporan barang hilang dan temuan.</p>
+                <form id="formLoginAdmin" class="login-form">
+                    <div class="form-group">
+                        <label for="usernameAdmin">Username</label>
+                        <input id="usernameAdmin" name="username" type="text" autocomplete="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="passwordAdmin">Password</label>
+                        <input id="passwordAdmin" name="password" type="password" autocomplete="current-password" required>
+                    </div>
+                    <p id="pesanLogin" class="login-error" role="alert" hidden></p>
+                    <button type="submit" class="btn btn-primary btn-full">Masuk ke Dashboard</button>
+                </form>
+                <p class="login-note">Akun demo: <strong>admin</strong> / <strong>admin123</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DETAIL BARANG -->
+    <div class="modal" id="modalDetail">
+        <div class="modal-content">
+            <button class="close-btn" onclick="tutupDetail()">×</button>
+            <div id="kontenDetail"></div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div>
+                <h3> TEMUKAN KEMBALI BARANGMU</h3>
+                <p>Bersama membantu barang kembali kepada pemiliknya.</p>
+            </div>
+
+            <div>
+                <p>© 2026 Lost & Found Campus</p>
+                <p id="statusDatabase" style="font-size: 12px; opacity: 0.85;"></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="database/db.js"></script>
+    <script src="fungsi.js"></script> 
+</body>
+</html>

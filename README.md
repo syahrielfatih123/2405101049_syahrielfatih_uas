@@ -1,10 +1,14 @@
 # 2405101049_syahrielfatih_uas
-# DOKUMENTASI PROJECT UAS
-# LOST & FOUND CAMPUS UNIPMA
+## 1. Identitas
+Nama: Syahriel Fatih Rozy P. R 
+NIM: 2405101049 
+KELAS: 5D
 
-## 1. Deskripsi Aplikasi yang Dibuat
+## 2. MATA KULIAH: PEMROGRAMAN WEB DASAR 2026/2027
 
-**Lost & Found Campus UNIPMA** merupakan aplikasi berbasis website yang dibuat untuk membantu mahasiswa, dosen, dan seluruh warga Universitas PGRI Madiun dalam melaporkan serta mencari barang hilang atau barang temuan di lingkungan kampus.
+## 3. Deskripsi Aplikasi yang Dibuat
+
+**Lost & Found Campus** merupakan aplikasi berbasis website yang dibuat untuk membantu mahasiswa, dosen, dan seluruh warga Universitas PGRI Madiun dalam melaporkan serta mencari barang hilang atau barang temuan di lingkungan kampus.
 
 Aplikasi ini menyediakan dua jenis pelaporan, yaitu laporan barang hilang dan laporan barang temuan. Pengguna dapat mengisi informasi barang berupa nama barang, kategori, tanggal, lokasi, deskripsi, ciri khusus, foto barang, nama pelapor, dan kontak yang dapat dihubungi.
 
@@ -12,7 +16,7 @@ Selain halaman utama untuk pengguna, aplikasi ini juga memiliki halaman khusus a
 
 Dengan adanya aplikasi ini, diharapkan proses pencarian dan pengelolaan barang hilang maupun barang temuan di lingkungan kampus menjadi lebih mudah, cepat, dan terorganisasi.
 
-## 2. Teknologi yang Digunakan
+## 4. Teknologi yang Digunakan
 
 Teknologi yang digunakan dalam pengembangan aplikasi Lost & Found Campus UNIPMA meliputi:
 
@@ -35,7 +39,7 @@ Teknologi yang digunakan dalam pengembangan aplikasi Lost & Found Campus UNIPMA 
 
 **Keterangan:** Pada prototipe yang dikembangkan sebelumnya, penyimpanan data masih menggunakan `localStorage` JavaScript. PHP dan MySQL merupakan tahap integrasi lanjutan. Status implementasinya perlu disesuaikan dengan versi project yang benar-benar dikumpulkan.
 
-## 3. Ringkasan Fitur yang Diimplementasikan
+## 5. Ringkasan Fitur yang Diimplementasikan
 
 ### A. Fitur Pengguna
 1. Halaman utama Lost & Found Campus UNIPMA.
@@ -66,7 +70,7 @@ Fitur yang menjadi bagian integrasi lanjutan:
 4. Autentikasi admin melalui PHP.
 5. Penyimpanan foto barang pada server.
 
-## 4. Struktur Folder Hasil UAS
+## 6. Struktur Folder Hasil UAS
 
 Berikut struktur folder project yang disarankan:
 
@@ -122,7 +126,7 @@ Keterangan folder dan file:
 
 Struktur folder di atas merupakan struktur target untuk versi yang telah terintegrasi dengan PHP dan MySQL. Jika file backend belum dibuat, folder tersebut perlu ditambahkan pada tahap integrasi.
 
-## 5. Petunjuk Instalasi dan Konfigurasi Aplikasi
+## 7. Petunjuk Instalasi dan Konfigurasi Aplikasi
 
 ### A. Persiapan Software
 
@@ -154,7 +158,7 @@ Pastikan seluruh file HTML, CSS, JavaScript, PHP, dan folder pendukung berada pa
 
 Jika menggunakan PHP dan MySQL, pastikan file konfigurasi database sudah disesuaikan dengan pengaturan MySQL lokal.
 
-## 6. Petunjuk Menjalankan Aplikasi
+## 8. Petunjuk Menjalankan Aplikasi
 
 ### A. Menjalankan Halaman Utama
 
@@ -194,7 +198,7 @@ Admin dapat masuk melalui fitur login dan melakukan pengelolaan laporan sesuai h
 
 Untuk versi prototipe, login admin masih berupa simulasi JavaScript. Pada versi backend, login harus menggunakan autentikasi PHP dan session agar akses dashboard lebih aman.
 
-## 7. Petunjuk Konfigurasi dan Import Database
+## 9. Petunjuk Konfigurasi dan Import Database
 
 Bagian ini digunakan apabila project sudah terintegrasi dengan PHP dan MySQL.
 

@@ -18,7 +18,7 @@ Dengan adanya aplikasi ini, diharapkan proses pencarian dan pengelolaan barang h
 
 ## 4. Teknologi yang Digunakan
 
-Teknologi yang digunakan dalam pengembangan aplikasi Lost & Found Campus UNIPMA meliputi:
+Teknologi yang digunakan dalam pengembangan aplikasi Lost & Found Campus meliputi:
 
 ### A. Frontend
 - **HTML5:** Digunakan untuk membangun struktur halaman website.
@@ -42,7 +42,7 @@ Teknologi yang digunakan dalam pengembangan aplikasi Lost & Found Campus UNIPMA 
 ## 5. Ringkasan Fitur yang Diimplementasikan
 
 ### A. Fitur Pengguna
-1. Halaman utama Lost & Found Campus UNIPMA.
+1. Halaman utama Lost & Found Campus.
 2. Tampilan logo dan identitas kampus.
 3. Navigasi website.
 4. Pilihan pelaporan barang hilang dan barang temuan.
@@ -138,7 +138,7 @@ Sebelum menjalankan aplikasi, instal beberapa software berikut:
 
 ### B. Instalasi Project
 
-1. Unduh project Lost & Found Campus UNIPMA.
+1. Unduh project Lost & Found Campus.
 2. Ekstrak file project jika masih berbentuk ZIP.
 3. Pindahkan folder project ke direktori `htdocs` pada folder instalasi XAMPP.
 
@@ -172,7 +172,7 @@ Jika menggunakan PHP dan MySQL, pastikan file konfigurasi database sudah disesua
 http://localhost/lost-found-campus/
 ```
 
-6. Halaman utama Lost & Found Campus UNIPMA akan ditampilkan.
+6. Halaman utama Lost & Found Campus akan ditampilkan.
 
 ### B. Menggunakan Fitur Pelaporan
 
@@ -195,8 +195,7 @@ http://localhost/lost-found-campus/admin.html
 ```
 
 Admin dapat masuk melalui fitur login dan melakukan pengelolaan laporan sesuai hak akses yang tersedia.
-
-Untuk versi prototipe, login admin masih berupa simulasi JavaScript. Pada versi backend, login harus menggunakan autentikasi PHP dan session agar akses dashboard lebih aman.
+### USER: admin PASS: admin123
 
 ## 9. Petunjuk Konfigurasi dan Import Database
 
@@ -294,7 +293,7 @@ File `lost_found.sql` harus tersedia dan berisi struktur tabel yang sesuai denga
 
 ---
 
-**Nama Project:** Lost & Found Campus UNIPMA  
+**Nama Project:** Lost & Found Campus  
 **Jenis Aplikasi:** Website Pelaporan Barang Hilang dan Barang Temuan  
 **Platform:** Web  
 **Tujuan:** Mempermudah proses pelaporan, pencarian, dan pengelolaan barang hilang maupun barang temuan di lingkungan kampus.
